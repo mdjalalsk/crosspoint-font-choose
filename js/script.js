@@ -1441,9 +1441,14 @@ document.addEventListener('keydown', function (e) {
 ( function () {
 	var families = {
 		inter: "'Inter', system-ui, sans-serif",
-		poppins: "'Poppins', system-ui, sans-serif",
-		montserrat: "'Montserrat', system-ui, sans-serif",
-		roboto: "'Roboto', system-ui, sans-serif"
+		'dm-sans': "'DM Sans', system-ui, sans-serif",
+		'noto-sans': "'Noto Sans', system-ui, sans-serif",
+		'nunito-sans': "'Nunito Sans', system-ui, sans-serif",
+		'raleway': "'Raleway', system-ui, sans-serif",
+		'arimo': "'Arimo', system-ui, sans-serif",
+		'google-sans': "'Google Sans', system-ui, sans-serif",
+		'ubuntu': "'Ubuntu', system-ui, sans-serif",
+		'jost': "'Jost', system-ui, sans-serif"
 	};
 	var buttons = document.querySelectorAll( '.cpf-fontbar button' );
 	function apply( key ) {
