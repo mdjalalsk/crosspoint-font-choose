@@ -1437,39 +1437,3 @@ document.addEventListener('keydown', function (e) {
   } );
 }() );
 
-/* ===== cpf-fontbar-js ===== */
-( function () {
-	var families = {
-		inter: "'Inter', system-ui, sans-serif",
-		'dm-sans': "'DM Sans', system-ui, sans-serif",
-		'noto-sans': "'Noto Sans', system-ui, sans-serif",
-		'nunito-sans': "'Nunito Sans', system-ui, sans-serif",
-		'raleway': "'Raleway', system-ui, sans-serif",
-		'arimo': "'Arimo', system-ui, sans-serif",
-		'google-sans': "'Google Sans', system-ui, sans-serif",
-		'ubuntu': "'Ubuntu', system-ui, sans-serif",
-		'jost': "'Jost', system-ui, sans-serif"
-	};
-	var buttons = document.querySelectorAll( '.cpf-fontbar button' );
-	function apply( key ) {
-		var root = document.documentElement;
-		if ( families[ key ] ) {
-			root.style.setProperty( '--disp', families[ key ] );
-			root.style.setProperty( '--ui', families[ key ] );
-		} else {
-			key = 'default';
-			root.style.removeProperty( '--disp' );
-			root.style.removeProperty( '--ui' );
-		}
-		buttons.forEach( function ( b ) {
-			b.setAttribute( 'aria-pressed', b.getAttribute( 'data-font' ) === key ? 'true' : 'false' );
-		} );
-		try { localStorage.setItem( 'cpfFontPreview', key ); } catch ( e ) {}
-	}
-	buttons.forEach( function ( b ) {
-		b.addEventListener( 'click', function () { apply( b.getAttribute( 'data-font' ) ); } );
-	} );
-	var saved = 'default';
-	try { saved = localStorage.getItem( 'cpfFontPreview' ) || 'default'; } catch ( e ) {}
-	apply( saved );
-}() );

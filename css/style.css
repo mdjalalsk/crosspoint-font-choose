@@ -60,8 +60,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
   --pad: 20px;
   --shadow-lg: 0 10px 24px rgba(14, 27, 46, .07), 0 28px 56px rgba(14, 27, 46, .11);
   --shadow-cta: 0 8px 20px rgba(22, 163, 74, .20), 0 2px 5px rgba(22, 163, 74, .12);
-  --disp: 'Bricolage Grotesque', Inter, system-ui, sans-serif;
-  --ui: 'Inter', system-ui, -apple-system, sans-serif;
+  --disp: 'IBM Plex Sans', system-ui, sans-serif;
+  --ui: 'IBM Plex Sans', system-ui, sans-serif;
   --navy-2: #1B3050;
   --sel: #F5F9FE;
   --ease: cubic-bezier(.22, .61, .36, 1);
@@ -84,6 +84,14 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden
+}
+
+button, input, select, textarea, optgroup {
+  font-family: inherit
+}
+
+em, i, cite, address, dfn, var, blockquote {
+  font-style: normal
 }
 
 img {
@@ -772,7 +780,7 @@ section {
 
 .hero h1 em {
   color: var(--gold-dark);
-  font-style: italic
+  font-style: normal
 }
 
 .hero p.lead {
@@ -2678,7 +2686,7 @@ button.contact-card {
 
 .final h2 em {
   color: var(--gold-soft);
-  font-style: italic
+  font-style: normal
 }
 
 .final p {
@@ -5556,7 +5564,7 @@ footer .foot-legal {
 }
 
 .cpf-p-canada .ca-h1 em {
-  font-style: italic;
+  font-style: normal;
   color: var(--gold-dark)
 }
 
@@ -6623,20 +6631,20 @@ body.cpf-p-filingguard {
 }
 
 body.cpf-p-filingguard main {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-family: var(--ui);
   color: var(--navy);
   -webkit-font-smoothing: antialiased;
   line-height: 1.6
 }
 
 body.cpf-p-filingguard main h1, body.cpf-p-filingguard main h2, body.cpf-p-filingguard main h3, body.cpf-p-filingguard main h4, .cpf-p-filingguard .display {
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--ui);
   letter-spacing: -.02em;
   line-height: 1.1
 }
 
 .cpf-p-filingguard .mono {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--ui);
   font-variant-numeric: tabular-nums
 }
 
@@ -6883,7 +6891,7 @@ body.cpf-p-filingguard main section {
 }
 
 .cpf-p-filingguard .status-hero .cd {
-  font-family: 'JetBrains Mono';
+  font-family: var(--ui);
   font-weight: 700;
   font-size: 34px;
   margin-top: 4px;
@@ -6981,7 +6989,7 @@ body.cpf-p-filingguard main section {
 
 .cpf-p-filingguard .mrow .dt {
   margin-left: auto;
-  font-family: 'JetBrains Mono';
+  font-family: var(--ui);
   font-size: 12px;
   font-weight: 500
 }
@@ -7036,7 +7044,7 @@ body.cpf-p-filingguard main section {
 }
 
 .cpf-p-filingguard .terror-num {
-  font-family: 'Outfit';
+  font-family: var(--ui);
   font-weight: 800;
   font-size: 104px;
   line-height: .9;
@@ -7046,7 +7054,7 @@ body.cpf-p-filingguard main section {
 
 .cpf-p-filingguard .terror-num small {
   display: block;
-  font-family: 'JetBrains Mono';
+  font-family: var(--ui);
   font-weight: 500;
   font-size: 15px;
   letter-spacing: .02em;
@@ -7170,7 +7178,7 @@ body.cpf-p-filingguard main section {
 }
 
 .cpf-p-filingguard .fgp-step .fgp-n {
-  font-family: 'JetBrains Mono';
+  font-family: var(--ui);
   font-weight: 700;
   font-size: 14px;
   color: var(--gold-hover);
@@ -7244,7 +7252,7 @@ body.cpf-p-filingguard main section {
 }
 
 .cpf-p-filingguard .fgp-plan .pn {
-  font-family: 'Outfit';
+  font-family: var(--ui);
   font-weight: 700;
   font-size: 19px
 }
@@ -7257,7 +7265,7 @@ body.cpf-p-filingguard main section {
 }
 
 .cpf-p-filingguard .fgp-plan .pp .fgp-amt {
-  font-family: 'Outfit';
+  font-family: var(--ui);
   font-weight: 800;
   font-size: 40px;
   letter-spacing: -.03em
@@ -7325,7 +7333,7 @@ body.cpf-p-filingguard main section {
   display: flex;
   align-items: center;
   gap: 16px;
-  font-family: 'Outfit';
+  font-family: var(--ui);
   font-weight: 600;
   font-size: 17px
 }
@@ -7516,8 +7524,8 @@ body.cpf-p-contact main {
   --card: #fff;
   --line: #E3E8EF;
   --wa: #2FBF71;
-  --disp: 'Bricolage Grotesque', Inter, system-ui, sans-serif;
-  --ui: Inter, system-ui, sans-serif
+  --disp: 'IBM Plex Sans', system-ui, sans-serif;
+  --ui: 'IBM Plex Sans', system-ui, sans-serif
 }
 
 body.cpf-p-contact {
@@ -12254,11 +12262,3 @@ body .plan.plan--spotlight .btn-gold:focus-visible {
 	}
 }
 
-/* ===== cpf-fontbar-css ===== */
-.cpf-fontbar { background: #0E1B2E; color: #fff; font-family: system-ui, -apple-system, sans-serif; }
-.cpf-fontbar__in { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 10px; padding-bottom: 10px; }
-.cpf-fontbar__label { margin-right: 6px; font-size: 14px; font-weight: 600; }
-.cpf-fontbar button { padding: 6px 16px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 999px; background: transparent; color: #fff; font-size: 14px; line-height: 1.4; cursor: pointer; }
-.cpf-fontbar button:hover { border-color: #fff; }
-.cpf-fontbar button[aria-pressed="true"] { border-color: #16a34a; background: #16a34a; }
-.cpf-fontbar button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
