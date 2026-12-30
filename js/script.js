@@ -1437,3 +1437,40 @@ document.addEventListener('keydown', function (e) {
   } );
 }() );
 
+/* ===== cpf-fontbar-js ===== */
+( function () {
+	var fallback = 'ibm-plex-sans';
+	var storageKey = 'cpfFontPreviewV2';
+	var families = {
+		'default': { disp: "'Bricolage Grotesque', Inter, system-ui, sans-serif", ui: "'Inter', system-ui, sans-serif" },
+		'ibm-plex-sans': "'IBM Plex Sans', system-ui, sans-serif",
+		inter: "'Inter', system-ui, sans-serif",
+		'dm-sans': "'DM Sans', system-ui, sans-serif",
+		'noto-sans': "'Noto Sans', system-ui, sans-serif",
+		'nunito-sans': "'Nunito Sans', system-ui, sans-serif",
+		'raleway': "'Raleway', system-ui, sans-serif",
+		'arimo': "'Arimo', system-ui, sans-serif",
+		'google-sans': "'Google Sans', system-ui, sans-serif",
+		'ubuntu': "'Ubuntu', system-ui, sans-serif",
+		'jost': "'Jost', system-ui, sans-serif"
+	};
+	var buttons = document.querySelectorAll( '.cpf-fontbar button' );
+	function apply( key ) {
+		var root = document.documentElement;
+		if ( ! families[ key ] ) {
+			key = fallback;
+		}
+		root.style.setProperty( '--disp', families[ key ].disp || families[ key ] );
+		root.style.setProperty( '--ui', families[ key ].ui || families[ key ] );
+		buttons.forEach( function ( b ) {
+			b.setAttribute( 'aria-pressed', b.getAttribute( 'data-font' ) === key ? 'true' : 'false' );
+		} );
+		try { localStorage.setItem( storageKey, key ); } catch ( e ) {}
+	}
+	buttons.forEach( function ( b ) {
+		b.addEventListener( 'click', function () { apply( b.getAttribute( 'data-font' ) ); } );
+	} );
+	var saved = fallback;
+	try { saved = localStorage.getItem( storageKey ) || fallback; } catch ( e ) {}
+	apply( saved );
+}() );

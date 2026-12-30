@@ -12262,3 +12262,11 @@ body .plan.plan--spotlight .btn-gold:focus-visible {
 	}
 }
 
+/* ===== cpf-fontbar-css ===== */
+.cpf-fontbar { background: #0E1B2E; color: #fff; font-family: var(--ui); }
+.cpf-fontbar__in { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 10px; padding-bottom: 10px; }
+.cpf-fontbar__label { margin-right: 6px; font-size: 14px; font-weight: 600; }
+.cpf-fontbar button { padding: 6px 16px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 999px; background: transparent; color: #fff; font-size: 14px; line-height: 1.4; cursor: pointer; }
+.cpf-fontbar button:hover { border-color: #fff; }
+.cpf-fontbar button[aria-pressed="true"] { border-color: #16a34a; background: #16a34a; }
+.cpf-fontbar button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
